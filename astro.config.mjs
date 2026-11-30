@@ -12,6 +12,8 @@ export default defineConfig({
       title: 'Arnés SDD · Uncle Bob',
       description:
         'Documentación viva del arnés de desarrollo con IA estilo Robert C. Martin (Uncle Bob): spec conversada → Gherkin → TDD estricto → review → mutación. Agnóstico al lenguaje.',
+      // La entrada docs/404 ya genera la página de error estática.
+      disable404Route: true,
       defaultLocale: 'root',
       locales: {
         root: { label: 'Español', lang: 'es' },

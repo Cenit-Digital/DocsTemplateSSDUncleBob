@@ -6,6 +6,7 @@ const root = 'src/content/docs';
 export function targetFor(source) {
   const match = /^src\/content\/docs\/((?:[a-z0-9-]+\/)*[a-z0-9-]+)\.mdx?$/.exec(source);
   if (!match) throw new Error('Ruta de documentación inesperada: ' + source);
+  if (match[1] === '404') return path.join('dist', '404.html');
   const route = match[1].split('/');
   if (route.at(-1) === 'index') route.pop();
   return path.join('dist', ...route, 'index.html');
