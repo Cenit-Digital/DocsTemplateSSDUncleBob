@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "smoke": [
+    "src/content/docs/index.mdx"
+  ],
+  "sensitive": [
+    "scripts/ci/"
+  ],
+  "families": [
+    {
+      "name": "go",
+      "paths": [
+        "src/content/docs/ejemplos/go.md"
+      ],
+      "tests": [
+        "src/content/docs/ejemplos/go.md"
+      ]
+    },
+    {
+      "name": "node",
+      "paths": [
+        "src/content/docs/ejemplos/node.md"
+      ],
+      "tests": [
+        "src/content/docs/ejemplos/node.md"
+      ]
+    },
+    {
+      "name": "python",
+      "paths": [
+        "src/content/docs/ejemplos/python.md"
+      ],
+      "tests": [
+        "src/content/docs/ejemplos/python.md"
+      ]
+    },
+    {
+      "name": "rust",
+      "paths": [
+        "src/content/docs/ejemplos/rust.md"
+      ],
+      "tests": [
+        "src/content/docs/ejemplos/rust.md"
+      ]
+    }
+  ]
+}
