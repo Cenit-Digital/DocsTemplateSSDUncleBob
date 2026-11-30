@@ -35,3 +35,9 @@ test('la pérdida de una página del despliegue hace fallar la verificación', a
   assert.equal(failed.status, 1);
   assert.match(failed.stderr, /dist\/index.html/);
 });
+
+test('la página de error raíz se publica en 404.html y las demás rutas conservan su directorio', () => {
+  assert.equal(targetFor('src/content/docs/404.md'), 'dist/404.html');
+  assert.equal(targetFor('src/content/docs/404.mdx'), 'dist/404.html');
+  assert.equal(targetFor('src/content/docs/referencia/404.md'), 'dist/referencia/404/index.html');
+});
