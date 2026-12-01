@@ -31,6 +31,14 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Autorizar el checkout montado en este job
+        run: |
+          index=${GIT_CONFIG_COUNT:-0}
+          {
+            echo "GIT_CONFIG_COUNT=$((index + 1))"
+            echo "GIT_CONFIG_KEY_$index=safe.directory"
+            echo "GIT_CONFIG_VALUE_$index=$(pwd -P)"
+          } >> "$GITHUB_ENV"
       - id: alcance
         name: Seleccionar pruebas
         env:
@@ -61,12 +69,10 @@ jobs:
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $file" | sha256sum -c -
           tar -xzf "$file" gitleaks
           cd "$GITHUB_WORKSPACE"
-          "$RUNNER_TEMP/gitleaks" dir --redact --no-banner .
-          if [ "$MODO" = affected ]; then
-            "$RUNNER_TEMP/gitleaks" git --redact --no-banner --log-opts="$BASE..$HEAD" .
-          else
-            "$RUNNER_TEMP/gitleaks" git --redact --no-banner .
+          if [ "$MODO" = full ]; then
+            bash scripts/ci/probar-secretos.sh "$RUNNER_TEMP/gitleaks"
           fi
+          bash scripts/ci/escanear-secretos.sh "$RUNNER_TEMP/gitleaks" "$MODO"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
