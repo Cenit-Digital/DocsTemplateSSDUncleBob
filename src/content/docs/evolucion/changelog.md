@@ -21,6 +21,21 @@ Las entradas se ordenan de más reciente a más antigua. La más nueva arriba.
 
 ## Entradas
 
+### 2026-12-03 — Documenta la gobernanza de la plantilla v0.8
+
+Nueva sección «Gobernanza (v0.8)» con cuatro páginas:
+
+- [Riesgo del PR](/DocsTemplateSSDUncleBob/gobernanza/riesgo/): niveles 0/1/2 calculados por rutas y sin LLM con `.harness/riesgo.mjs`, y el workflow «Riesgo del PR».
+- [Revisión en dos pasos](/DocsTemplateSSDUncleBob/gobernanza/revision/): revisores de familias distintas y el agente `verificador_hallazgos`, con tres rondas como mucho.
+- [Alcance, decisiones y evidencia](/DocsTemplateSSDUncleBob/gobernanza/alcance/): fuera de alcance, cola de decisiones, verificación dentro de cada tarea y evidencia observada.
+- [Versión, actualización y doctor](/DocsTemplateSSDUncleBob/gobernanza/version/): `.harness/plantilla.json`, perfiles, `harness-upgrade.mjs --plan` y `--apply --plan-id`, `doctor` y el workflow «Deriva del arnés».
+
+«La puerta humana» enlaza ahora la aprobación de los PR de riesgo 2.
+
+Motivo: la plantilla publicó la v0.8.0 el 2026-12-02 ([ADR 0003](https://github.com/Cenit-Digital/TemplateSSDUncleBob/blob/v0.8.2/docs/decisiones/0003-absorcion-rsc-harness.md)) y la v0.8.2 ese mismo día, y nada de ello estaba en este sitio. Las páginas citan los ficheros de la plantilla en el tag v0.8.2.
+
+Fuente: Cenit-Digital/TemplateSSDUncleBob, tag [v0.8.2](https://github.com/Cenit-Digital/TemplateSSDUncleBob/tree/v0.8.2).
+
 ### 2026-10-16 — Documenta el guardián contra el objetivo solo-espacios de `mutate <target>` por CLI
 
 En `configuracion/config.md` se documenta otra corrección de

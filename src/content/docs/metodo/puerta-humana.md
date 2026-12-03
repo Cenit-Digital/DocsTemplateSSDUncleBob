@@ -5,6 +5,10 @@ description: La única aprobación humana va sobre el contrato Gherkin, no sobre
 
 Este flujo no es 100% automático. Hay un humano en el bucle. Pero solo en un punto exacto: justo después del Gherkin y antes de escribir producción.
 
+:::note[Desde la v0.8]
+Además de esta puerta sobre el contrato, todo PR de [riesgo 2](/DocsTemplateSSDUncleBob/gobernanza/riesgo/) (CI, arnés e instrucciones de los agentes, migraciones, autenticación, pagos, secretos, infraestructura) necesita que una persona apruebe su fusión para ese commit concreto. Un agente nunca se lo aprueba a sí mismo.
+:::
+
 ## Una sola puerta
 
 El pipeline tiene cinco fases, pero **una sola puerta de aprobación humana**. Va sobre los escenarios Gherkin, no sobre el código.
