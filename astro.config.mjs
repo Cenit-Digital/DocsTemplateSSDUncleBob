@@ -54,6 +54,15 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Gobernanza (v0.8)',
+          items: [
+            { label: 'Riesgo del PR', slug: 'gobernanza/riesgo' },
+            { label: 'Revisión en dos pasos', slug: 'gobernanza/revision' },
+            { label: 'Alcance, decisiones y evidencia', slug: 'gobernanza/alcance' },
+            { label: 'Versión, actualización y doctor', slug: 'gobernanza/version' },
+          ],
+        },
+        {
           label: 'Los agentes',
           items: [{ label: 'Los 6 + 3 agentes', slug: 'agentes/agentes' }],
         },
