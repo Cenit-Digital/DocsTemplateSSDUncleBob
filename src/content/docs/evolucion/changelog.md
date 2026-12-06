@@ -21,6 +21,16 @@ Las entradas se ordenan de más reciente a más antigua. La más nueva arriba.
 
 ## Entradas
 
+### 2026-12-06 — Documenta la v0.8.4: guarda de shell, gitmoji y recuperación excepcional
+
+- Página nueva, [Guarda de shell y gitmoji](/DocsTemplateSSDUncleBob/gobernanza/guarda/): el hook `.harness/guarda.mjs` de Claude Code y Codex, qué deniega y qué pregunta, los límites de Codex y de `-p`, y la comprobación del título y de las credenciales en «Riesgo del PR».
+- [Riesgo del PR](/DocsTemplateSSDUncleBob/gobernanza/riesgo/) enlaza esa comprobación.
+- [Revisión en dos pasos](/DocsTemplateSSDUncleBob/gobernanza/revision/) gana la sección «Recuperación excepcional».
+
+Motivo: la plantilla v0.8.4 absorbe lo nuevo de rsc-harness v4.2.3 (plan `633be679a73f`, ADR 0004 de la plantilla). Las páginas citan los ficheros en el tag v0.8.4.
+
+Fuente: Cenit-Digital/TemplateSSDUncleBob, tag [v0.8.4](https://github.com/Cenit-Digital/TemplateSSDUncleBob/tree/v0.8.4).
+
 ### 2026-12-03 — Documenta la gobernanza de la plantilla v0.8
 
 Nueva sección «Gobernanza (v0.8)» con cuatro páginas:

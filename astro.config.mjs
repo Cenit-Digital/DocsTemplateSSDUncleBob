@@ -60,6 +60,7 @@ export default defineConfig({
             { label: 'Revisión en dos pasos', slug: 'gobernanza/revision' },
             { label: 'Alcance, decisiones y evidencia', slug: 'gobernanza/alcance' },
             { label: 'Versión, actualización y doctor', slug: 'gobernanza/version' },
+            { label: 'Guarda de shell y gitmoji', slug: 'gobernanza/guarda' },
           ],
         },
         {

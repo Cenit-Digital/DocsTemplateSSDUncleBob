@@ -31,6 +31,8 @@ El workflow **«Riesgo del PR»** ([`.github/workflows/riesgo.yml`](https://gith
 - No ejecuta código del PR: lee la lista de ficheros por la API.
 - Deja una sola etiqueta `riesgo:N`. Si el clasificador falla, el job falla; nunca queda en verde con una etiqueta vieja.
 
+Desde la v0.8.4, el mismo workflow comprueba también la **entrada del PR**: título con gitmoji y ningún fichero con nombre de credencial añadido o cambiado ([guarda de shell y gitmoji](/DocsTemplateSSDUncleBob/gobernanza/guarda/)).
+
 Qué hace cada nivel al fusionar no lo decide el repo, sino quien fusiona. En Cenit Digital, el fusionador automático calcula el nivel él mismo con este clasificador y **retiene todo riesgo 2**. Lo fusiona un socio desde Hermes, con un botón ligado al commit concreto. Un agente nunca se aprueba un riesgo 2 a sí mismo.
 
 ## Probarlo en local
