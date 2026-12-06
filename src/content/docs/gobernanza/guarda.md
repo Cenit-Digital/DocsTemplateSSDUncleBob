@@ -16,16 +16,24 @@ Fuentes: [`docs/tooling.md`](https://github.com/Cenit-Digital/TemplateSSDUncleBo
 | Caso | Claude Code | Codex |
 | --- | --- | --- |
 | `git commit -m` o `gh pr create\|edit --title` sin gitmoji | Deniega y propone el mensaje con el gitmoji de su tipo (`fix` → 🐛, `docs` → 📝; si no, ✨) | Igual |
-| Destruye trabajo o historia: `reset --hard`, `clean -f`, `checkout -- .`, `restore .`, `--no-verify`, `branch -D`, `dd` o `mkfs` sobre un disco, `rm -rf` de `/`, `~`, `$HOME` o `.git` | Pide confirmación | Deniega con la explicación |
-| Push forzado a la rama por defecto, `main`, `master`, una etiqueta, `--all`, `--mirror`, `--tags` o con HEAD separado | Pide confirmación | Deniega |
-| Commit o push sin publicar que lleva un fichero con nombre de credencial (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`) | Pide confirmación | Deniega |
+| Destruye trabajo o historia: `reset --hard`, `clean -f` (no con `-n`), `checkout -- .`, `restore .` (no con `--staged` solo), `--no-verify` o `commit -n`, `branch -D`, `dd of=/dev/…`, `mkfs`, `rm -rf` de `/`, `~`, `$HOME`, el proyecto o su `.git` (también `/*`, `~/*` o tras un `cd`) | Pide confirmación | Deniega con la explicación |
+| Push forzado o borrado (`--delete`, `:rama`) de la rama por defecto, `main`, `master` o una etiqueta; `--mirror`; forzado con `--all`/`--tags` o con HEAD separado | Pide confirmación | Deniega |
+| Commit (también tras un `git add` en la misma orden) o push sin publicar que lleva un fichero con nombre de credencial (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`) | Pide confirmación | Deniega |
 
 Lo demás pasa:
 - un push forzado a una rama de PR tras un rebase, que es el flujo normal;
 - `rm -rf node_modules`, SQL o `curl | bash`;
-- una orden que solo se menciona (`echo "git reset --hard"`).
+- una orden que solo se menciona (`echo "git reset --hard"`, `grep mkfs docs/`, o un mensaje de commit que hable de `reset --hard`).
 
-Los ejemplos (`.env.example`, `.sample`, `.template` y `.simulado`) no cuentan como credenciales. La guarda desenvuelve `bash -c`, `sh -c`, `eval`, `env`, `sudo`, `$(…)` y los heredocs. Si la entrada es ilegible o el script falla, **falla abierta**: la sesión sigue y la CI comprueba lo mismo después.
+Los ejemplos (`.env.example`, `.sample`, `.template` y `.simulado`) no cuentan como credenciales. La guarda mira las palabras de cada orden que se ejecuta, no el texto. Desenvuelve:
+- `bash -c`, `eval`, `$(…)` y las comillas invertidas;
+- `( … )`, `{ …; }`, `if` y `for`;
+- los envoltorios: `sudo -u x`, `env`, `nice`, `ionice`, `timeout`, `stdbuf`, `nohup` y `xargs`;
+- el heredoc que se le da a una shell (`bash <<EOF`). El de `cat > f <<EOF` es texto.
+
+Sigue los `cd` y `git -C` para saber en qué repo corre cada orden. No es un intérprete de shell: funciones, alias y variables no se resuelven.
+
+Si la entrada es ilegible, el script falla, la orden no corre en un repo o git no responde, **falla abierta**: la sesión sigue y la CI comprueba lo mismo después.
 
 ## Gitmoji
 
