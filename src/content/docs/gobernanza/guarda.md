@@ -17,8 +17,8 @@ Fuentes: [`docs/tooling.md`](https://github.com/Cenit-Digital/TemplateSSDUncleBo
 | --- | --- | --- |
 | `git commit -m` o `gh pr create\|edit --title` sin gitmoji | Deniega y propone el mensaje con el gitmoji de su tipo (`fix` → 🐛, `docs` → 📝; si no, ✨) | Igual |
 | Destruye trabajo o historia: `reset --hard`, `clean -f` (no con `-n`), `checkout -- .`, `restore .` (no con `--staged` solo), `--no-verify` o `commit -n`, `branch -D`, `dd of=/dev/…`, `mkfs`, `rm -rf` de `/`, `~`, `$HOME`, el proyecto o su `.git` (también `/*`, `~/*` o tras un `cd`) | Pide confirmación | Deniega con la explicación |
-| Push forzado o borrado (`--delete`, `:rama`) de la rama por defecto, `main`, `master` o una etiqueta (sin refspec, también la rama remota que diga `push.default`); `--mirror`; forzado con `--all`/`--tags` o con HEAD separado. Con `--dry-run` no cuenta | Pide confirmación | Deniega |
-| Commit (también tras un `git add` en la misma orden, con sus opciones: `-f` añade ignorados) o push que publica un fichero con nombre de credencial (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`); el push mira lo que sube cada refspec, o HEAD | Pide confirmación | Deniega |
+| Push forzado o borrado (`--delete`, `:rama`) de la rama por defecto, `main`, `master` o una etiqueta (sin refspec, también la rama remota que diga `push.default`, y con `matching`, todas las protegidas); `--mirror`; forzado con `--all`/`--tags` o con HEAD separado. Con `--dry-run` no cuenta | Pide confirmación | Deniega |
+| Commit (también tras un `git add` en la misma orden, con sus opciones: `-f` añade ignorados; `-p`, `-i` y `-e` cuentan todas sus rutas y la guarda no toca el índice) o push que publica un fichero con nombre de credencial (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`); el push mira lo que sube cada refspec, o HEAD | Pide confirmación | Deniega |
 
 Lo demás pasa:
 - un push forzado a una rama de PR tras un rebase, que es el flujo normal;
