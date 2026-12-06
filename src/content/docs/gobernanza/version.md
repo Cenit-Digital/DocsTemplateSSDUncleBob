@@ -21,7 +21,8 @@ Lo escribe `harness-upgrade.mjs --apply`. La versión se compara con la de la pl
 ## Perfiles
 
 - **`completo`** (o sin perfil): se propaga todo.
-- **`minimo`**: para repos sin código de aplicación (meta, infraestructura). Solo se propagan las piezas del perfil en `harness.manifest.json`: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, el manifiesto, `harness-upgrade.mjs`, `bin/harness`, el motor, `doctor`, `riesgo`, `ci-report`, los workflows de riesgo y deriva, los agentes revisor y verificador de Claude Code y `docs/riesgo.md`.
+- **`minimo`**: para repos sin código de aplicación (meta, infraestructura). Solo se propagan las piezas del perfil en `harness.manifest.json`: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, el manifiesto, `harness-upgrade.mjs`, `bin/harness`, el motor, `doctor`, `riesgo`, `ci-report`, los workflows de riesgo y deriva, los agentes revisor y verificador de Claude Code y `docs/riesgo.md`. Desde la v0.8.4, también la guarda de shell (`.harness/guarda.mjs` y sus dos módulos, `.codex/hooks.json`), los directorios de agentes de Codex, Copilot y OpenCode y `.github/copilot-instructions.md`.
+- El perfil solo puede listar entradas exactas del manifiesto (`template`, `optional` o `mixedBlock`): cada derivado actualiza con su propia copia de `harness-upgrade.mjs`, y las de v0.8.0–v0.8.3 abortan ante cualquier otra entrada.
 
 ## Actualizar en dos pasos
 
@@ -35,7 +36,7 @@ node scripts/harness-upgrade.mjs --apply --plan-id <id>
 - `--apply --plan-id` aplica **exactamente** ese plan sin volver a preguntar, y se niega (salida 2) si algo cambió desde entonces: la plantilla, el perfil o el propio proyecto.
 - Sin `--ref` se usa el último tag `vX.Y.Z` de la plantilla.
 - Nunca se toca lo que el manifiesto marca como del proyecto. Los JSON mixtos (`harness.config.json`, `.claude/settings.json`) solo se reemplazan si se nombran con `--replace-json <ruta>`.
-- El propio `harness.manifest.json` no se pisa a ciegas: conserva las entradas `project` y `excluded` del derivado y quita las de la plantilla que allí no existen.
+- El propio `harness.manifest.json` no se pisa a ciegas: conserva las entradas `project` y `excluded` del derivado y quita las de la plantilla que allí no existen. En la primera adopción (sin manifiesto) lo escribe ya adaptado, así que basta una pasada (v0.8.4).
 
 ## Diagnóstico: `doctor`
 
@@ -45,7 +46,7 @@ bin/harness doctor --remote   # además, compara con la plantilla publicada
 bin/harness doctor --json     # una línea JSON para un agregador
 ```
 
-Sin red y sin LLM, revisa la versión y el perfil, las piezas de la plantilla que faltan, el bloque gestionado de `AGENTS.md`, el clasificador de riesgo y los comandos del stack. Sale con 0 si el repo está sano (puede haber avisos), 1 si hay algún fallo y 2 ante un error de uso.
+Sin red y sin LLM, revisa la versión y el perfil, las piezas de la plantilla que faltan, el bloque gestionado de `AGENTS.md`, el clasificador de riesgo y los comandos del stack. Desde la v0.8.4 avisa si `AGENTS.md` pasa de 32 KiB: Codex deja de leer instrucciones ahí (`project_doc_max_bytes` por defecto). Sale con 0 si el repo está sano (puede haber avisos), 1 si hay algún fallo y 2 ante un error de uso.
 
 ## Deriva visible, sin propagación automática
 
