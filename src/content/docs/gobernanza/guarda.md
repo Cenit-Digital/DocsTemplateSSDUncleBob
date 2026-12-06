@@ -17,8 +17,8 @@ Fuentes: [`docs/tooling.md`](https://github.com/Cenit-Digital/TemplateSSDUncleBo
 | --- | --- | --- |
 | `git commit -m` o `gh pr create\|edit --title` sin gitmoji | Deniega y propone el mensaje con el gitmoji de su tipo (`fix` → 🐛, `docs` → 📝; si no, ✨) | Igual |
 | Destruye trabajo o historia: `reset --hard`, `clean -f` (no con `-n`), `checkout -- .`, `restore .` (no con `--staged` solo), `--no-verify` o `commit -n`, `branch -D`, `dd of=/dev/…`, `mkfs`, `rm -rf` de `/`, `~`, `$HOME`, el proyecto o su `.git` (también `/*`, `~/*` o tras un `cd`) | Pide confirmación | Deniega con la explicación |
-| Push forzado o borrado (`--delete`, `:rama`) de la rama por defecto, `main`, `master` o una etiqueta; `--mirror`; forzado con `--all`/`--tags` o con HEAD separado | Pide confirmación | Deniega |
-| Commit (también tras un `git add` en la misma orden) o push sin publicar que lleva un fichero con nombre de credencial (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`) | Pide confirmación | Deniega |
+| Push forzado o borrado (`--delete`, `:rama`) de la rama por defecto, `main`, `master` o una etiqueta (sin refspec, también la rama remota que diga `push.default`); `--mirror`; forzado con `--all`/`--tags` o con HEAD separado. Con `--dry-run` no cuenta | Pide confirmación | Deniega |
+| Commit (también tras un `git add` en la misma orden, con sus opciones: `-f` añade ignorados) o push que publica un fichero con nombre de credencial (`.env`, `.env.*`, `*.pem`, `*.key`, `secrets/`); el push mira lo que sube cada refspec, o HEAD | Pide confirmación | Deniega |
 
 Lo demás pasa:
 - un push forzado a una rama de PR tras un rebase, que es el flujo normal;
@@ -29,11 +29,12 @@ Los ejemplos (`.env.example`, `.sample`, `.template` y `.simulado`) no cuentan c
 - `bash -c`, `eval`, `$(…)` y las comillas invertidas;
 - `( … )`, `{ …; }`, `if` y `for`;
 - los envoltorios: `sudo -u x`, `env`, `nice`, `ionice`, `timeout`, `stdbuf`, `nohup` y `xargs`;
-- el heredoc que se le da a una shell (`bash <<EOF`). El de `cat > f <<EOF` es texto.
+- las líneas partidas con `\`;
+- el heredoc que se le da a una shell (`bash <<EOF`). El de `cat > f <<EOF` es texto, salvo sus `$(…)` si el delimitador va sin comillas.
 
-Sigue los `cd` y `git -C` para saber en qué repo corre cada orden. No es un intérprete de shell: funciones, alias y variables no se resuelven.
+Sigue los `cd` y `git -C` para saber en qué repo corre cada orden; un `cd` dentro de `( … )` no sale de ella. No es un intérprete de shell: funciones, alias y variables no se resuelven.
 
-Si la entrada es ilegible, el script falla, la orden no corre en un repo o git no responde, **falla abierta**: la sesión sigue y la CI comprueba lo mismo después.
+Si la entrada es ilegible, el script falla, la orden no corre en un repo o git no responde, **falla abierta**: la sesión sigue y la CI comprueba lo mismo después. Un `git add` de una credencial sin commit no pregunta, porque todavía no entrega nada.
 
 ## Gitmoji
 
