@@ -50,7 +50,7 @@ feat(api): ✨ paginación
 ## Lo que no puede preguntar
 
 - **Codex no admite `ask`** en `PreToolUse`: si un hook lo devuelve, falla y la orden se ejecuta. Por eso la guarda le devuelve `deny` con la explicación.
-- **Codex solo carga los hooks del proyecto si confías en el repo:** la primera vez, apruébalos con `/hooks`.
+- **Codex solo carga los hooks del proyecto con dos confianzas:** la del proyecto, que Codex pregunta la primera vez, y la de cada hook, que se aprueba con `/hooks` y se guarda contra su hash. Si el hook cambia, hay que aprobarlo otra vez. Probado en vivo con Codex 0.174: la guarda bloquea `git reset --hard` y el árbol queda intacto.
 - **En Claude Code con `-p`** (relevos, Jobs del Nodo) no hay nadie que conteste, así que un `ask` es una denegación. El bloque de `AGENTS.md` pide no buscar otro camino para lo mismo y anotarlo en la cola de decisiones.
 - **Copilot y OpenCode no ejecutan estos hooks:** para ellos rige la comprobación de la CI.
 
