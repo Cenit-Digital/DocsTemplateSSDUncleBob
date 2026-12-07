@@ -24,3 +24,14 @@ El agente **`verificador_hallazgos`** (nivel frontier, solo lectura) parte de qu
 Como mucho **tres rondas** por cambio. Un hallazgo descartado no vuelve sin evidencia nueva.
 
 El agente existe para las cuatro herramientas que soporta la plantilla: [Claude Code](https://github.com/Cenit-Digital/TemplateSSDUncleBob/blob/v0.8.2/.claude/agents/verificador_hallazgos.md), Codex (`.codex/agents/`), GitHub Copilot (`.github/agents/`) y OpenCode (`.opencode/agents/`).
+
+## Recuperación excepcional (v0.8.4)
+
+Si tras la tercera ronda queda un bloqueante confirmado por `verificador_hallazgos`, la revisión no se alarga más:
+
+1. Se aparca como «bloqueante» en la cola de decisiones.
+2. Un socio puede autorizar **una sola** corrección acotada con un comentario en el PR que diga quién la autoriza, el motivo, el alcance y la prueba que reproduce el bloqueante.
+3. La corrección va en un commit encima. La revisa alguien independiente y con contexto limpio sobre el SHA completo: en riesgo 2, corrección, seguridad y tests, y después `verificador_hallazgos`.
+4. El cuerpo del PR lleva una sección `## Recuperación excepcional` con «Autorizada por», «Motivo», «Alcance», «Prueba del bloqueante» y «Resultado», que comprueba [`.harness/pr-body.mjs`](https://github.com/Cenit-Digital/TemplateSSDUncleBob/blob/v0.8.4/.harness/pr-body.mjs). «Resultado» empieza por `superada` o `bloqueada`.
+
+**En los dos casos la autorización se gasta:** otra corrección exige otra autorización. La idea viene de la recuperación excepcional de rsc-harness v4.2.3 ([`docs/riesgo.md`](https://github.com/Cenit-Digital/TemplateSSDUncleBob/blob/v0.8.4/docs/riesgo.md)).
